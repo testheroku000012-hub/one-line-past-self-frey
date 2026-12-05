@@ -24,6 +24,9 @@ def main() -> None:
     assert 1 <= len(LINE) <= 280, f"line is {len(LINE)} chars"
     assert LINE.strip() == LINE and LINE.count(".") == 1
     assert "20x" in LINE and "exit liquidity" in LINE
+    # The judge's first criterion: the line must speak to the past self
+    # before a specific trade, so it has to address "you" directly.
+    assert "you" in LINE.lower()
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
